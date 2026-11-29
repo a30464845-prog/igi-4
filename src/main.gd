@@ -1,4 +1,4 @@
-extends Node3D
+extends Spatial
 
 func _ready():
-    print("IGI4 Running")   
+    print("IGI4 Running") 
