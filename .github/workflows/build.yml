@@ -30,8 +30,11 @@ jobs:
       - name: Build 32-bit
         run: |
           mkdir -p dist/windows
-          godot --headless --export-release "Windows 32-bit" dist/windows/igi4_x86.exe
+          godot --headless --export-release "Windows 32-bit" dist/windows/igi4_x86.exe --quit
 
+      - name: Build 64-bit
+        run: |
+          godot --headless --export-release "Windows 64-bit" dist/windows/igi4_x86_64.exe --quit   
       - name: Build 64-bit
         run: |
           godot --headless --export-release "Windows 64-bit" dist/windows/igi4_x86_64.exe
