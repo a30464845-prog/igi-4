@@ -1,50 +1,25 @@
-name: IGI4 Build
-
-on:
-  push:
-    branches: [main]
-  workflow_dispatch:
-
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Download Godot 3.5.3
-        run: |
-          wget https://github.com/godotengine/godot/releases/download/3.5.3-stable/Godot_v3.5.3-stable_linux_headless.64.zip
-          unzip Godot_v3.5.3-stable_linux_headless.64.zip
-          chmod +x Godot_v3.5.3-stable_linux_headless.64
-          sudo mv Godot_v3.5.3-stable_linux_headless.64 /usr/local/bin/godot
-
-      - name: Download Export Templates
-        run: |
-          wget https://github.com/godotengine/godot/releases/download/3.5.3-stable/Godot_v3.5.3-stable_export_templates.tpz
-          mkdir -p ~/.local/share/godot/export_templates/3.5.3.stable
-          unzip Godot_v3.5.3-stable_export_templates.tpz -d ~/.local/share/godot/export_templates/3.5.3.stable
-
-      - name: Verify
-        run: godot --version || true   
-
       - name: Build 32-bit
         run: |
           mkdir -p dist/windows
-          godot --headless --quit --export-release "Windows 32-bit" dist/windows/igi4_x86.exe
+          timeout 60 godot --headless --export-release "Windows 32-bit" dist/windows/igi4_x86.exe || true
 
       - name: Build 64-bit
         run: |
-          godot --headless --quit --export-release "Windows 64-bit" dist/windows/igi4_x86_64.exe   
-      - name: Check
-        run: ls -la dist/windows/
+          timeout 60 godot --headless --export-release "Windows 64-bit" dist/windows/igi4_x86_64.exe || true
+
+      - name: Check Files
+        run: |
+          ls -la dist/windows/
+          if [ ! -f dist/windows/igi4_x86.exe ]; then echo "32-bit build FAILED"; exit 1; fi
+          if [ ! -f dist/windows/igi4_x86_64.exe ]; then echo "64-bit build FAILED"; exit 1; fi
 
       - name: Upload 32-bit
         uses: actions/upload-artifact@v4
         with:
-          name: igi4-32bit
-          path: dist/windows/igi4_x86.exe
+         name: igi4-32bit
+         path: dist/windows/igi4_x86.exe
 
-      - name: Upload 64-bit
+       - name: Upload 64-bit
         uses: actions/upload-artifact@v4
         with:
           name: igi4-64bit
