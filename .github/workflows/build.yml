@@ -9,28 +9,23 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           lfs: true
 
-      - name: Setup Godot
-        uses: chickensoft-games/setup-godot@v2
+      - uses: chickensoft-games/setup-godot@v2
         with:
           version: 4.3.0
           use-dotnet: false
           include-templates: true
 
-      - name: Import Assets
-        run: godot --headless --editor --quit || true
+      - run: godot --headless --editor --quit || true
 
-      - name: Build Windows
-        run: |
+      - run: |
           mkdir -p dist/windows
           godot --headless --export-release "Windows Desktop" dist/windows/igi4.exe
 
-      - name: Upload
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
           name: igi4-windows
           path: dist/windows/   
