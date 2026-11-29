@@ -20,9 +20,9 @@ jobs:
 
       - name: Download Export Templates
         run: |
-          wget https://downloads.tuxfamily.org/godotengine/3.5.3/godot_export_templates.tpz
+          wget https://github.com/godotengine/godot/releases/download/3.5.3-stable/Godot_v3.5.3-stable_export_templates.tpz
           mkdir -p ~/.local/share/godot/export_templates/3.5.3.stable
-          unzip godot_export_templates.tpz -d ~/.local/share/godot/export_templates/3.5.3.stable
+          unzip Godot_v3.5.3-stable_export_templates.tpz -d ~/.local/share/godot/export_templates/3.5.3.stable
 
       - name: Verify
         run: godot --version
