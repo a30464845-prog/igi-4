@@ -21,8 +21,12 @@ jobs:
       - name: Download Export Templates
         run: |
           wget https://github.com/godotengine/godot/releases/download/3.5.3-stable/Godot_v3.5.3-stable_export_templates.tpz
-          mkdir -p ~/.local/share/godot/export_templates/3.5.3.stable
-          unzip Godot_v3.5.3-stable_export_templates.tpz -d ~/.local/share/godot/export_templates/3.5.3.stable
+          unzip Godot_v3.5.3-stable_export_templates.tpz
+          mkdir -p ~/.local/share/godot/templates/3.5.3.stable
+          mv templates/* ~/.local/share/godot/templates/3.5.3.stable/
+
+      - name: Verify Templates
+        run: ls ~/.local/share/godot/templates/3.5.3.stable/
 
       - name: Build 32-bit
         run: |
