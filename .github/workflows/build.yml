@@ -28,10 +28,14 @@ jobs:
       - name: Verify Templates
         run: ls ~/.local/share/godot/templates/3.5.3.stable/
 
+      - name: Import Project
+        run: |
+          godot --headless --path . --import || true
+
       - name: Build 32-bit
         run: |
           mkdir -p dist/windows
-          timeout 60 godot --headless --export-release "Windows 32-bit" dist/windows/igi4_x86.exe || true
+          timeout 60 godot --headless --path . --verbose --export-release "Windows 32-bit" dist/windows/igi4_x86.exe || true
 
       - name: Check
         run: |
