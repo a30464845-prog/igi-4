@@ -29,24 +29,13 @@ jobs:
           mkdir -p dist/windows
           timeout 60 godot --headless --export-release "Windows 32-bit" dist/windows/igi4_x86.exe || true
 
-      - name: Build 64-bit
-        run: |
-          timeout 60 godot --headless --export-release "Windows 64-bit" dist/windows/igi4_x86_64.exe || true
-
-      - name: Check Files
+      - name: Check
         run: |
           ls -la dist/windows/
-          if [ ! -f dist/windows/igi4_x86.exe ]; then echo "32-bit build FAILED"; exit 1; fi
-          if [ ! -f dist/windows/igi4_x86_64.exe ]; then echo "64-bit build FAILED"; exit 1; fi
+          if [ ! -f dist/windows/igi4_x86.exe ]; then echo "BUILD FAILED"; exit 1; fi
 
-      - name: Upload 32-bit
+      - name: Upload
         uses: actions/upload-artifact@v4
         with:
           name: igi4-32bit
-          path: dist/windows/igi4_x86.exe
-
-      - name: Upload 64-bit
-        uses: actions/upload-artifact@v4
-        with:
-          name: igi4-64bit
-          path: dist/windows/igi4_x86_64.exe   
+          path: dist/windows/igi4_x86.exe   
