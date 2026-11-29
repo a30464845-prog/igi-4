@@ -5,4 +5,4 @@ config/name="IGI4"
 run/main_scene="res://src/main.tscn"
 
 [rendering]
-renderer/rendering_method="forward_plus"   
+renderer/rendering_method="gl_compatibility"  
