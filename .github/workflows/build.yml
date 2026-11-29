@@ -1,3 +1,29 @@
+name: IGI4 Build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download Godot 3.5.3
+        run: |
+          wget https://github.com/godotengine/godot/releases/download/3.5.3-stable/Godot_v3.5.3-stable_linux_headless.64.zip
+          unzip Godot_v3.5.3-stable_linux_headless.64.zip
+          chmod +x Godot_v3.5.3-stable_linux_headless.64
+          sudo mv Godot_v3.5.3-stable_linux_headless.64 /usr/local/bin/godot
+
+      - name: Download Export Templates
+        run: |
+          wget https://github.com/godotengine/godot/releases/download/3.5.3-stable/Godot_v3.5.3-stable_export_templates.tpz
+          mkdir -p ~/.local/share/godot/export_templates/3.5.3.stable
+          unzip Godot_v3.5.3-stable_export_templates.tpz -d ~/.local/share/godot/export_templates/3.5.3.stable
+
       - name: Build 32-bit
         run: |
           mkdir -p dist/windows
@@ -16,10 +42,10 @@
       - name: Upload 32-bit
         uses: actions/upload-artifact@v4
         with:
-         name: igi4-32bit
-         path: dist/windows/igi4_x86.exe
+          name: igi4-32bit
+          path: dist/windows/igi4_x86.exe
 
-       - name: Upload 64-bit
+      - name: Upload 64-bit
         uses: actions/upload-artifact@v4
         with:
           name: igi4-64bit
