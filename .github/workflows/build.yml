@@ -10,16 +10,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          lfs: true
 
       - uses: chickensoft-games/setup-godot@v2
         with:
-          version: 4.3.0
+          version: 3.5.3
           use-dotnet: false
-          include-templates: true
-
-      - run: godot --headless --editor --quit || true
 
       - name: Build 32-bit
         run: |
@@ -29,6 +24,9 @@ jobs:
       - name: Build 64-bit
         run: |
           godot --headless --export-release "Windows 64-bit" dist/windows/igi4_x86_64.exe
+
+      - name: Check
+        run: ls -la dist/windows/
 
       - name: Upload 32-bit
         uses: actions/upload-artifact@v4
