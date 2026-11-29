@@ -11,10 +11,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: chickensoft-games/setup-godot@v2
-        with:
-          version: 3.5.3
-          use-dotnet: false
+      - name: Download Godot 3.5.3
+        run: |
+          wget https://github.com/godotengine/godot/releases/download/3.5.3-stable/Godot_v3.5.3-stable_x11_64.zip
+          unzip Godot_v3.5.3-stable_x11_64.zip
+          chmod +x Godot_v3.5.3-stable_x11_64
+          sudo mv Godot_v3.5.3-stable_x11_64 /usr/local/bin/godot
+
+      - name: Download Export Templates
+        run: |
+          wget https://github.com/godotengine/godot-builds/releases/download/3.5.3-stable/godot_export_templates.tpz
+          mkdir -p ~/.local/share/godot/export_templates/3.5.3.stable
+          unzip godot_export_templates.tpz -d ~/.local/share/godot/export_templates/3.5.3.stable
+
+      - name: Verify
+        run: godot --version
 
       - name: Build 32-bit
         run: |
