@@ -1,10 +1,5 @@
-extends Node
+extends Node3D
 
 func _ready():
-    print("IGI4 Started")
-    var scene = load("res://src/missions/igi1/trainyard/trainyard.tscn")
-    if scene == null:
-        push_error("Mission scene not found!")
-        return
-    var m = scene.instantiate()
-    add_child(m)   
+    print("IGI4 - Mission 1: Trainyard")
+    print("Game is running!")   
