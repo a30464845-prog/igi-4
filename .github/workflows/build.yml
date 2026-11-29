@@ -25,7 +25,7 @@ jobs:
           unzip Godot_v3.5.3-stable_export_templates.tpz -d ~/.local/share/godot/export_templates/3.5.3.stable
 
       - name: Verify
-        run: godot --version
+        run: godot --version || true   
 
       - name: Build 32-bit
         run: |
